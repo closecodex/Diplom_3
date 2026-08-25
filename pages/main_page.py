@@ -15,7 +15,11 @@ class MainPage(BasePage):
 
     @allure.step("Клик по кнопке 'Конструктор'")
     def click_constructor(self):
-        self.click_element(MainPageLocators.CONSTRUCTOR_BUTTON)
+        element = self.find_element(MainPageLocators.CONSTRUCTOR_BUTTON)
+        try:
+            element.click()
+        except Exception:
+            self.execute_script("arguments[0].click();", element)
 
     @allure.step("Клик по кнопке 'Лента заказов'")
     def click_order_feed(self):
@@ -38,7 +42,7 @@ class MainPage(BasePage):
     def add_ingredient_to_order(self):
         ingredient = self.find_element(MainPageLocators.INGREDIENT_CARD)
         basket = self.find_element(MainPageLocators.BUN_BASKET)
-        self.driver.execute_script(JS_DRAG_AND_DROP, ingredient, basket)
+        self.execute_script(JS_DRAG_AND_DROP, ingredient, basket)
 
     @allure.step("Получение значения счетчика ингредиента")
     def get_ingredient_counter_value(self):

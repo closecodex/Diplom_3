@@ -15,4 +15,4 @@ class MainPageLocators:
 class OrderFeedLocators:
     TOTAL_ALL_TIME_COUNTER = (By.XPATH, "//p[contains(text(),'время')]/following-sibling::p")
     TOTAL_TODAY_COUNTER = (By.XPATH, "//p[contains(text(),'сегодня')]/following-sibling::p")
-    ORDER_IN_WORK = (By.XPATH, "//ul[contains(@class,'OrderFeed_orderListReady')]//li")
+    ORDER_IN_WORK = (By.XPATH, "//p[text()='В работе:']/following-sibling::ul[contains(@class,'OrderFeed_orderList')]//li")
