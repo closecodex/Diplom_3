@@ -1,0 +1,7 @@
+.wdm/
+venv/
+.pytest_cache/
+allure-results/
+allure-results~/
+allure-report/
+__pycache__/
